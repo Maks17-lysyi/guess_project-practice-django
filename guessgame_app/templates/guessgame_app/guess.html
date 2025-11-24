@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <title>Гра: Вгадай число</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .container { max-width: 560px; margin: 0 auto; }
+    .message { background: #f7f7f7; padding: 10px; border-radius: 6px; margin-bottom: 12px; }
+    .meta { font-size: 0.9em; color: #555; margin-bottom: 10px; }
+    form { display:flex; gap:8px; align-items:center; }
+    input[type="number"] { padding:6px; width:160px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Гра: Вгадай число</h1>
+    <p>Діапазон: <strong>{{ min_num }}–{{ max_num }}</strong></p>
+
+    {% if message %}
+      <div class="message">{{ message }}</div>
+    {% endif %}
+
+    <div class="meta">Спроби: {{ attempts }}</div>
+
+    <form method="post" action="">
+      {% csrf_token %}
+      <label for="guess">Ваш варіант:</label>
+      <input id="guess" name="guess" type="number" min="{{ min_num }}" max="{{ max_num }}" required />
+      <button type="submit">Submit</button>
+    </form>
+
+    <form method="post" action="" style="margin-top:10px;">
+      {% csrf_token %}
+      <button type="submit" name="restart">Restart (нове число)</button>
+    </form>
+  </div>
+</body>
+</html>
